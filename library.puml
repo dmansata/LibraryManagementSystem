@@ -1,0 +1,87 @@
+@startuml
+' Library Management System UML Diagram
+
+package "Book"{
+  class Book {
+    - title: String
+    - author: String
+    - isbn: String
+    - publicationYear: int
+    + displayInfo()
+}
+
+    enum BookStatus {
+    AVAILABLE
+    BORROWED
+    RESERVED
+  }
+}
+
+package "Member" {
+  class Patron {
+    - patronId: String
+    - name: String
+    - email: String
+    - loans: List<Loan>
+    + displayInfo()
+    + borrowCopy(copyId: String): Loan
+    + returnCopy(loanId: String)
+  }
+}
+package "Loan"{
+class Loan {
+  - loanId: String
+  - copyId: String
+  - patronId: String
+  - checkoutDate: Date
+  + displayLoanInfo()
+}
+}
+package "Library"{
+class Library {
+  - branches: List<Branch>
+  - books: List<Book>
+  - members: List<Patron>
+  + addBook(book: Book)
+  + registerMember(patron: Patron)
+  + lendBook(isbn: String, patronId: String)
+  + receiveBook(loanId: String)
+}
+class BookCopy {
+    - copyId: String
+    - status: BookStatus
+    + displayCopy()
+  }
+class Branch{
+    - branchId: String
+    - address: String
+}
+
+class Inventory {
+  - inventoryMap: Map<String, List<BookCopy>> 
+  + addCopy(branchId: String, copy: BookCopy)
+  + removeCopy(branchId: String, copyId: String)
+  + findAvailableCopy(isbn: String, branchId: String): BookCopy
+  + transferCopy(copyId: String, fromBranchId: String, toBranchId: String)
+}
+}
+package "Recommendation" {
+  interface RecommendationStrategy {
+    + recommend(library: Library, patron: Patron): List<Book>
+  }
+
+  class RecommendationEngineImpl {
+    - strategy: RecommendationStrategy
+    + getInstance(): RecommendationEngineImpl
+    + setStrategy(s: RecommendationStrategy)
+    + recommendBooks(library: Library, patron: Patron): List<Book>
+  }
+
+Library "1" *-- "0.." Branch : has a 
+Branch "1" o-- "0..*" Inventory : has a
+Inventory "1" --"0.." BookCopy : uses
+Book "1" o-- "0..*" BookCopy : has 
+Branch "1" o-- "0..*" BookCopy : contains
+Patron "1" -- "0..*" Loan : has
+Loan   "1" --> "1" BookCopy : has
+@enduml
