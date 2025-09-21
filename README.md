@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Java Library Management Project
 
 This is a basic Java project for a Library Management System.
@@ -15,3 +16,7 @@ Used the bottom to top approach
 
 ## UML 
 ![alt text](image-1.png)
+=======
+# LibraryManagementSystem
+Library Management system which can add delete registration 
+>>>>>>> 20009ed1e5de9aa30832ce2474676af69b38c17c
